@@ -5,63 +5,63 @@
         <!-- ========================================== -->
         <header
             class="hidden md:flex fixed top-4 inset-x-0 justify-center z-50 pointer-events-none px-4 transition-all duration-300">
-            <div class="pointer-events-auto flex items-center bg-slate-950/75 backdrop-blur-xl border border-purple-500/20 shadow-2xl shadow-purple-950/40 rounded-full px-3 py-2 transition-all duration-500 ease-out group"
+            <div class="pointer-events-auto flex items-center backdrop-blur-xl border rounded-full transition-all duration-300 ease-out"
                 :class="[
-                    isScrolled && !isDesktopHovered
-                        ? 'max-w-[210px] pl-4 pr-3 py-2'
-                        : 'max-w-[1150px] px-4 py-2'
-                ]" @mouseenter="handlePillMouseEnter" @mouseleave="handlePillMouseLeave">
+                    isScrolled
+                        ? 'bg-slate-950/88 border-purple-500/30 shadow-2xl shadow-purple-950/60 px-3.5 py-1.5'
+                        : 'bg-slate-950/65 border-purple-500/20 shadow-xl shadow-purple-950/35 px-4 py-2'
+                ]">
                 <!-- Logo / Brand (Kiri) -->
                 <a href="#home"
                     class="flex items-center text-white font-bold text-sm tracking-tight hover:text-purple-300 transition-colors shrink-0 no-underline py-1">
                     <span>satriafzal<span class="text-purple-400">.dev</span></span>
                 </a>
 
-                <!-- Indicator Mini Pill saat Compact (Scroll) -->
-                <div v-if="isScrolled && !isDesktopHovered"
-                    class="ml-auto flex items-center pl-2 text-xs text-purple-300/80 animate-fade-in cursor-pointer select-none"
-                    title="Arahkan kursor untuk melihat menu">
-                    <span class="text-[10px] uppercase font-semibold tracking-wider mr-1">Menu</span>
-                    <svg class="w-3.5 h-3.5 animate-bounce-horizontal" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                    </svg>
-                </div>
-
                 <!-- Menu Links & Dropdown (Tengah) -->
-                <div class="flex items-center transition-all duration-500 ease-in-out" :class="[
-                    isScrolled && !isDesktopHovered
-                        ? 'max-w-0 opacity-0 pointer-events-none ml-0 overflow-hidden'
-                        : 'max-w-[950px] opacity-100 ml-5 overflow-visible'
-                ]">
+                <div class="flex items-center ml-5">
                     <nav class="flex items-center space-x-1 lg:space-x-1.5 text-xs lg:text-sm font-medium">
                         <!-- Home -->
                         <a href="#home"
-                            class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-purple-500/15 transition-all no-underline whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-full border transition-all no-underline whitespace-nowrap"
+                            :class="activeSection === 'home'
+                                ? 'text-white bg-purple-500/20 border-purple-500/35 shadow-sm shadow-purple-500/20'
+                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/15'">
                             Home
                         </a>
 
                         <!-- About -->
                         <a href="#about"
-                            class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-purple-500/15 transition-all no-underline whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-full border transition-all no-underline whitespace-nowrap"
+                            :class="activeSection === 'about'
+                                ? 'text-white bg-purple-500/20 border-purple-500/35 shadow-sm shadow-purple-500/20'
+                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/15'">
                             About
                         </a>
 
                         <!-- Education (langsung, bukan dropdown) -->
                         <a href="#education"
-                            class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-purple-500/15 transition-all no-underline whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-full border transition-all no-underline whitespace-nowrap"
+                            :class="activeSection === 'education'
+                                ? 'text-white bg-purple-500/20 border-purple-500/35 shadow-sm shadow-purple-500/20'
+                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/15'">
                             Education
                         </a>
 
                         <!-- Experience (langsung, bukan dropdown) -->
                         <a href="#experience"
-                            class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-purple-500/15 transition-all no-underline whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-full border transition-all no-underline whitespace-nowrap"
+                            :class="activeSection === 'experience'
+                                ? 'text-white bg-purple-500/20 border-purple-500/35 shadow-sm shadow-purple-500/20'
+                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/15'">
                             Experience
                         </a>
 
                         <!-- My Journey (langsung, bukan dropdown) -->
                         <a href="#journey"
-                            class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-purple-500/15 transition-all no-underline whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-full border transition-all no-underline whitespace-nowrap"
+                            :class="activeSection === 'journey'
+                                ? 'text-white bg-purple-500/20 border-purple-500/35 shadow-sm shadow-purple-500/20'
+                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/15'">
                             Journey
                         </a>
 
@@ -69,11 +69,13 @@
                         <div class="relative career-dropdown-container py-1" @mouseenter="openCareerDropdown"
                             @mouseleave="closeCareerDropdown">
                             <button type="button" @click="toggleCareerDropdown"
-                                class="flex items-center gap-1 px-3 py-1.5 rounded-full transition-all whitespace-nowrap focus:outline-none cursor-pointer"
-                                :class="isCareerDropdownOpen ? 'text-white bg-purple-500/20' : 'text-slate-300 hover:text-white hover:bg-purple-500/15'">
+                                class="flex items-center gap-1 px-3 py-1.5 rounded-full border transition-all whitespace-nowrap focus:outline-none cursor-pointer"
+                                :class="isCareerDropdownOpen || isDesktopMoreActive
+                                    ? 'text-white bg-purple-500/20 border-purple-500/35 shadow-sm shadow-purple-500/20'
+                                    : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/15'">
                                 <span>More</span>
                                 <svg class="w-3.5 h-3.5 transition-transform duration-200"
-                                    :class="{ 'rotate-180 text-purple-400': isCareerDropdownOpen }" fill="none"
+                                    :class="{ 'rotate-180 text-purple-400': isCareerDropdownOpen, 'text-purple-400': isDesktopMoreActive }" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M19 9l-7 7-7-7" />
@@ -93,7 +95,10 @@
                                     <div
                                         class="rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-purple-500/25 p-1.5 shadow-2xl shadow-purple-950/80 flex flex-col gap-1">
                                         <a href="#skills" @click="isCareerDropdownOpen = false"
-                                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all no-underline">
+                                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs border transition-all no-underline"
+                                            :class="activeSection === 'skills'
+                                                ? 'text-white bg-purple-500/25 border-purple-500/35 font-semibold'
+                                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/20'">
                                             <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none"
                                                 viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -103,7 +108,10 @@
                                         </a>
 
                                         <a href="#projects" @click="isCareerDropdownOpen = false"
-                                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all no-underline">
+                                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs border transition-all no-underline"
+                                            :class="activeSection === 'projects'
+                                                ? 'text-white bg-purple-500/25 border-purple-500/35 font-semibold'
+                                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/20'">
                                             <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none"
                                                 viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -113,7 +121,10 @@
                                         </a>
 
                                         <a href="#certificates" @click="isCareerDropdownOpen = false"
-                                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-purple-500/20 transition-all no-underline">
+                                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs border transition-all no-underline"
+                                            :class="activeSection === 'certificates'
+                                                ? 'text-white bg-purple-500/25 border-purple-500/35 font-semibold'
+                                                : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-500/20'">
                                             <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none"
                                                 viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -129,7 +140,8 @@
 
                     <!-- Contact CTA Button (Kanan) -->
                     <a href="#contact"
-                        class="ml-3 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold tracking-wide shadow-md shadow-purple-600/30 hover:shadow-purple-500/50 hover:scale-[1.03] active:scale-[0.98] transition-all no-underline whitespace-nowrap">
+                        class="ml-3 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold tracking-wide shadow-md shadow-purple-600/30 hover:shadow-purple-500/50 hover:scale-[1.03] active:scale-[0.98] transition-all no-underline whitespace-nowrap"
+                        :class="{ 'ring-2 ring-purple-300/75 shadow-purple-500/60 scale-[1.03]': activeSection === 'contact' }">
                         Contact
                     </a>
                 </div>
@@ -149,18 +161,22 @@
         <!-- ====================================================== -->
         <!-- MOBILE / TABLET FLOATING BOTTOM DOCK BAR (md:hidden)   -->
         <!-- ====================================================== -->
-        <div class="md:hidden fixed bottom-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none transition-all duration-300 ease-in-out"
+        <div class="md:hidden fixed bottom-3 inset-x-0 z-50 flex justify-center px-4 pointer-events-none transition-all duration-300 ease-in-out"
             :class="[
                 isMobileDockHidden && !isMobileDrawerOpen
                     ? 'translate-y-28 opacity-0 pointer-events-none'
                     : 'translate-y-0 opacity-100'
             ]">
             <nav
-                class="pointer-events-auto w-full max-w-sm bg-slate-950/85 backdrop-blur-2xl border border-purple-500/25 rounded-2xl px-2 py-1.5 shadow-2xl shadow-purple-950/70 flex items-center justify-around">
+                class="pointer-events-auto w-full max-w-sm bg-slate-950/85 backdrop-blur-2xl border border-purple-500/25 rounded-2xl px-1.5 py-1 shadow-2xl shadow-purple-950/70 flex items-center justify-around">
                 <!-- Home -->
                 <a href="#home"
-                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-400 hover:text-purple-400 active:scale-95 transition-all no-underline group">
-                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors" fill="none"
+                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl active:scale-95 transition-all no-underline group"
+                    :class="activeSection === 'home'
+                        ? 'text-purple-300 bg-purple-500/15'
+                        : 'text-slate-400 hover:text-purple-400'">
+                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors"
+                        :class="{ 'text-purple-400': activeSection === 'home' }" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -170,8 +186,12 @@
 
                 <!-- About -->
                 <a href="#about"
-                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-400 hover:text-purple-400 active:scale-95 transition-all no-underline group">
-                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors" fill="none"
+                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl active:scale-95 transition-all no-underline group"
+                    :class="activeSection === 'about'
+                        ? 'text-purple-300 bg-purple-500/15'
+                        : 'text-slate-400 hover:text-purple-400'">
+                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors"
+                        :class="{ 'text-purple-400': activeSection === 'about' }" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -181,8 +201,12 @@
 
                 <!-- Projects -->
                 <a href="#projects"
-                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-400 hover:text-purple-400 active:scale-95 transition-all no-underline group">
-                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors" fill="none"
+                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl active:scale-95 transition-all no-underline group"
+                    :class="activeSection === 'projects'
+                        ? 'text-purple-300 bg-purple-500/15'
+                        : 'text-slate-400 hover:text-purple-400'">
+                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors"
+                        :class="{ 'text-purple-400': activeSection === 'projects' }" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -192,8 +216,12 @@
 
                 <!-- Contact -->
                 <a href="#contact"
-                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-400 hover:text-purple-400 active:scale-95 transition-all no-underline group">
-                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors" fill="none"
+                    class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl active:scale-95 transition-all no-underline group"
+                    :class="activeSection === 'contact'
+                        ? 'text-purple-300 bg-purple-500/15'
+                        : 'text-slate-400 hover:text-purple-400'">
+                    <svg class="w-5 h-5 mb-0.5 group-hover:text-purple-400 transition-colors"
+                        :class="{ 'text-purple-400': activeSection === 'contact' }" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -204,11 +232,16 @@
                 <!-- More Button (Toggle Bottom Sheet) -->
                 <button type="button" @click="isMobileDrawerOpen = !isMobileDrawerOpen"
                     class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all focus:outline-none group active:scale-95 cursor-pointer"
-                    :class="isMobileDrawerOpen ? 'text-purple-400' : 'text-slate-400 hover:text-purple-400'"
+                    :class="isMobileDrawerOpen || isMobileMoreActive
+                        ? 'text-purple-300 bg-purple-500/15'
+                        : 'text-slate-400 hover:text-purple-400'"
                     aria-label="More menus">
                     <div class="relative w-5 h-5 mb-0.5 flex items-center justify-center">
                         <svg class="w-5 h-5 transition-transform duration-200"
-                            :class="{ 'rotate-90 text-purple-400': isMobileDrawerOpen }" fill="none" viewBox="0 0 24 24"
+                            :class="{
+                                'rotate-90 text-purple-400': isMobileDrawerOpen,
+                                'text-purple-400': isMobileMoreActive
+                            }" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16M4 18h16" />
@@ -256,7 +289,10 @@
                 <div class="grid grid-cols-2 gap-2">
                     <!-- Education -->
                     <a href="#education" @click="isMobileDrawerOpen = false"
-                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-purple-950/20 hover:bg-purple-600/20 border border-purple-500/15 text-slate-200 hover:text-white transition-all no-underline">
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl border transition-all no-underline"
+                        :class="activeSection === 'education'
+                            ? 'bg-purple-600/30 border-purple-400/50 text-white shadow-sm shadow-purple-500/20'
+                            : 'bg-purple-950/20 hover:bg-purple-600/20 border-purple-500/15 text-slate-200 hover:text-white'">
                         <div class="p-1.5 rounded-lg bg-purple-500/20 text-purple-300">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -270,7 +306,10 @@
 
                     <!-- Experience -->
                     <a href="#experience" @click="isMobileDrawerOpen = false"
-                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-purple-950/20 hover:bg-purple-600/20 border border-purple-500/15 text-slate-200 hover:text-white transition-all no-underline">
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl border transition-all no-underline"
+                        :class="activeSection === 'experience'
+                            ? 'bg-purple-600/30 border-purple-400/50 text-white shadow-sm shadow-purple-500/20'
+                            : 'bg-purple-950/20 hover:bg-purple-600/20 border-purple-500/15 text-slate-200 hover:text-white'">
                         <div class="p-1.5 rounded-lg bg-purple-500/20 text-purple-300">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -282,7 +321,10 @@
 
                     <!-- Journey -->
                     <a href="#journey" @click="isMobileDrawerOpen = false"
-                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-purple-950/20 hover:bg-purple-600/20 border border-purple-500/15 text-slate-200 hover:text-white transition-all no-underline">
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl border transition-all no-underline"
+                        :class="activeSection === 'journey'
+                            ? 'bg-purple-600/30 border-purple-400/50 text-white shadow-sm shadow-purple-500/20'
+                            : 'bg-purple-950/20 hover:bg-purple-600/20 border-purple-500/15 text-slate-200 hover:text-white'">
                         <div class="p-1.5 rounded-lg bg-purple-500/20 text-purple-300">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -294,7 +336,10 @@
 
                     <!-- Skills -->
                     <a href="#skills" @click="isMobileDrawerOpen = false"
-                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-purple-950/20 hover:bg-purple-600/20 border border-purple-500/15 text-slate-200 hover:text-white transition-all no-underline">
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl border transition-all no-underline"
+                        :class="activeSection === 'skills'
+                            ? 'bg-purple-600/30 border-purple-400/50 text-white shadow-sm shadow-purple-500/20'
+                            : 'bg-purple-950/20 hover:bg-purple-600/20 border-purple-500/15 text-slate-200 hover:text-white'">
                         <div class="p-1.5 rounded-lg bg-purple-500/20 text-purple-300">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -306,7 +351,10 @@
 
                     <!-- Certificates -->
                     <a href="#certificates" @click="isMobileDrawerOpen = false"
-                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-purple-950/20 hover:bg-purple-600/20 border border-purple-500/15 text-slate-200 hover:text-white transition-all no-underline col-span-2">
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl border transition-all no-underline col-span-2"
+                        :class="activeSection === 'certificates'
+                            ? 'bg-purple-600/30 border-purple-400/50 text-white shadow-sm shadow-purple-500/20'
+                            : 'bg-purple-950/20 hover:bg-purple-600/20 border-purple-500/15 text-slate-200 hover:text-white'">
                         <div class="p-1.5 rounded-lg bg-purple-500/20 text-purple-300">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -322,36 +370,66 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 
+const SECTION_IDS = [
+    'home',
+    'about',
+    'education',
+    'experience',
+    'journey',
+    'skills',
+    'projects',
+    'certificates',
+    'contact'
+]
+const DESKTOP_MORE_SECTIONS = ['skills', 'projects', 'certificates']
+const MOBILE_MORE_SECTIONS = ['education', 'experience', 'journey', 'skills', 'certificates']
+
+const activeSection = ref('home')
 const isScrolled = ref(false)
-const isDesktopHovered = ref(false)
 const isCareerDropdownOpen = ref(false)
 const isMobileDrawerOpen = ref(false)
 const isMobileDockHidden = ref(false)
 
-let lastScrollY = 0
+const isDesktopMoreActive = computed(() => DESKTOP_MORE_SECTIONS.includes(activeSection.value))
+const isMobileMoreActive = computed(() => MOBILE_MORE_SECTIONS.includes(activeSection.value))
+
 let dropdownTimer = null
-let pillHoverTimer = null
 
-const handlePillMouseEnter = () => {
-    clearTimeout(pillHoverTimer)
-    isDesktopHovered.value = true
-}
+const updateActiveSection = () => {
+    const currentScrollY = window.scrollY || document.documentElement.scrollTop
+    const scrollHeight = document.documentElement.scrollHeight
+    const clientHeight = window.innerHeight || document.documentElement.clientHeight
+    const distanceFromBottom = scrollHeight - (currentScrollY + clientHeight)
 
-const handlePillMouseLeave = () => {
-    clearTimeout(pillHoverTimer)
-    pillHoverTimer = setTimeout(() => {
-        if (!isCareerDropdownOpen.value) {
-            isDesktopHovered.value = false
+    if (currentScrollY < 80) {
+        activeSection.value = 'home'
+        return
+    }
+
+    if (distanceFromBottom <= 80) {
+        activeSection.value = 'contact'
+        return
+    }
+
+    const triggerLine = clientHeight * 0.35
+    let current = 'home'
+
+    for (const id of SECTION_IDS) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= triggerLine) {
+            current = id
         }
-    }, 400)
+    }
+
+    activeSection.value = current
 }
 
 const openCareerDropdown = () => {
     clearTimeout(dropdownTimer)
     isCareerDropdownOpen.value = true
-    isDesktopHovered.value = true
 }
 
 const closeCareerDropdown = () => {
@@ -367,42 +445,23 @@ const toggleCareerDropdown = () => {
 
 const handleScroll = () => {
     const currentScrollY = window.scrollY || document.documentElement.scrollTop
-    const scrollDelta = currentScrollY - lastScrollY
 
-    // 1. Desktop Pill Logic
-    if (currentScrollY > 60) {
-        if (currentScrollY > lastScrollY && currentScrollY > 120) {
-            isScrolled.value = true
-            isCareerDropdownOpen.value = false
-        } else if (currentScrollY < lastScrollY) {
-            isScrolled.value = false
-        }
-    } else {
-        isScrolled.value = false
-    }
+    // 1. Desktop Pill Logic (Selalu terbuka, sedikit lebih ramping saat scroll)
+    isScrolled.value = currentScrollY > 40
 
-    // 2. Mobile Bottom Dock Logic (Smart Auto-Hide on Scroll)
+    // 2. Mobile Bottom Dock Logic (Selalu tampil, hanya sembunyi khusus saat masuk area Footer)
     const scrollHeight = document.documentElement.scrollHeight
     const clientHeight = window.innerHeight || document.documentElement.clientHeight
     const distanceFromBottom = scrollHeight - (currentScrollY + clientHeight)
 
     if (isMobileDrawerOpen.value) {
         isMobileDockHidden.value = false
-    } else if (currentScrollY < 50) {
-        // Dekat posisi paling atas -> selalu tampilkan dock
-        isMobileDockHidden.value = false
-    } else if (distanceFromBottom <= 120) {
-        // Mentok/mendekati footer -> sembunyikan agar icon sosmed dan copyright tidak terhalang sama sekali
-        isMobileDockHidden.value = true
-    } else if (scrollDelta > 8) {
-        // Scroll ke bawah -> sembunyikan dock
-        isMobileDockHidden.value = true
-    } else if (scrollDelta < -8) {
-        // Scroll ke atas -> munculkan kembali dock
-        isMobileDockHidden.value = false
+    } else {
+        isMobileDockHidden.value = distanceFromBottom <= 160
     }
 
-    lastScrollY = currentScrollY
+    // 3. Scroll Spy Active Section
+    updateActiveSection()
 }
 
 const handleDocumentClick = (event) => {
@@ -412,47 +471,16 @@ const handleDocumentClick = (event) => {
 }
 
 onMounted(() => {
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
     document.addEventListener('click', handleDocumentClick)
 })
 
 onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll)
+    window.removeEventListener('resize', handleScroll)
     document.removeEventListener('click', handleDocumentClick)
     clearTimeout(dropdownTimer)
-    clearTimeout(pillHoverTimer)
 })
 </script>
-
-<style scoped>
-@keyframes bounceHorizontal {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    50% {
-        transform: translateX(3px);
-    }
-}
-
-.animate-bounce-horizontal {
-    animation: bounceHorizontal 1.2s infinite;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-.animate-fade-in {
-    animation: fadeIn 0.3s ease-out forwards;
-}
-</style>
