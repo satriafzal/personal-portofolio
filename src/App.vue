@@ -53,14 +53,14 @@ onUnmounted(() => {
       ></div>
     </div>
 
-    <!-- Subtle Fixed Background Grid/Dot & Ambient Glow -->
+    <!-- Subtle Fixed Background Grid/Dot & Ambient Glow (GPU-friendly radial gradients) -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
       <!-- Subtle Dot Matrix Pattern -->
       <div class="bg-dot-pattern absolute inset-0 opacity-80"></div>
-      <!-- Soft Ambient Glow Orbs -->
-      <div class="absolute -top-24 -right-24 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] bg-indigo-600/12 rounded-full blur-[130px]"></div>
-      <div class="absolute top-1/2 -left-32 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] bg-purple-700/10 rounded-full blur-[140px]"></div>
-      <div class="absolute -bottom-32 right-1/4 w-[400px] h-[400px] bg-fuchsia-600/8 rounded-full blur-[140px]"></div>
+      <!-- Soft Ambient Glow Orbs (pure radial-gradient, zero blur filter cost) -->
+      <div class="ambient-orb-top-right absolute -top-36 -right-36 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px]"></div>
+      <div class="ambient-orb-mid-left absolute top-1/3 -left-44 w-[480px] h-[480px] sm:w-[700px] sm:h-[700px]"></div>
+      <div class="ambient-orb-bottom-right absolute -bottom-44 right-1/4 w-[500px] h-[500px] sm:w-[680px] sm:h-[680px]"></div>
     </div>
 
     <Navbar />
@@ -92,5 +92,17 @@ html {
   background-size: 28px 28px, 56px 56px, 56px 56px;
   mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 55%, transparent 100%);
+}
+
+.ambient-orb-top-right {
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.16) 0%, rgba(79, 70, 229, 0.05) 40%, transparent 70%);
+}
+
+.ambient-orb-mid-left {
+  background: radial-gradient(circle, rgba(126, 34, 206, 0.14) 0%, rgba(126, 34, 206, 0.04) 40%, transparent 70%);
+}
+
+.ambient-orb-bottom-right {
+  background: radial-gradient(circle, rgba(192, 38, 211, 0.11) 0%, rgba(192, 38, 211, 0.03) 40%, transparent 70%);
 }
 </style>
