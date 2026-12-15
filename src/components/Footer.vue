@@ -3,7 +3,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
             <!-- Call To Action Section -->
-            <div class="mb-12" data-aos="fade-up">
+            <div class="mb-12">
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
                     Thanks for scrolling!
                 </h2>
