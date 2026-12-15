@@ -26,7 +26,7 @@
                             <div v-for="skill in frontendSkills" :key="skill.name"
                                 class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl hover:border-purple-500/40 hover:scale-110 transition-all duration-300 flex items-center justify-center w-14 h-14"
                                 :title="skill.name">
-                                <img :src="skill.icon" :alt="skill.name" class="w-8 h-8 object-contain">
+                                <img :src="skill.icon" :alt="skill.name" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain">
                             </div>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                             <div v-for="skill in backendSkills" :key="skill.name"
                                 class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl hover:border-purple-500/40 hover:scale-110 transition-all duration-300 flex items-center justify-center w-14 h-14"
                                 :title="skill.name">
-                                <img :src="skill.icon" :alt="skill.name" class="w-8 h-8 object-contain">
+                                <img :src="skill.icon" :alt="skill.name" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain">
                             </div>
                         </div>
                     </div>
@@ -60,7 +60,7 @@
                             <div v-for="skill in toolsSkills" :key="skill.name"
                                 class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl hover:border-purple-500/40 hover:scale-110 transition-all duration-300 flex items-center justify-center w-14 h-14"
                                 :title="skill.name">
-                                <img :src="skill.icon" :alt="skill.name" class="w-8 h-8 object-contain"
+                                <img :src="skill.icon" :alt="skill.name" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain"
                                     :class="{ 'invert brightness-200': skill.name === 'GitHub' }">
                             </div>
                         </div>
