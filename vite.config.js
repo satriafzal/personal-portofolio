@@ -17,4 +17,16 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-vue', test: /node_modules[\\/]@?vue/ },
+            { name: 'vendor-gsap', test: /node_modules[\\/]gsap/ }
+          ]
+        }
+      }
+    }
+  }
 })
