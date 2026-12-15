@@ -3,9 +3,10 @@
     class="relative w-full min-h-[90vh] lg:min-h-screen flex items-center pt-24 sm:pt-28 pb-12 z-20 overflow-hidden"
     id="home">
 
-    <!-- Efek Cahaya / Glow Background -->
+    <!-- Efek Cahaya / Glow Background (GPU-friendly radial gradient) -->
     <div
-      class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none">
+      class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] pointer-events-none"
+      style="background: radial-gradient(circle, rgba(147, 51, 234, 0.22) 0%, rgba(147, 51, 234, 0.08) 38%, transparent 70%);">
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30 w-full">
