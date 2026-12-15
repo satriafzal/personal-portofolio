@@ -22,7 +22,7 @@
                         <!-- Logo Kampus / Instansi -->
                         <div
                             class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-slate-950/80 border border-slate-700/50 rounded-xl p-3 flex items-center justify-center shadow-inner">
-                            <img :src="edu.logo" :alt="edu.university"
+                            <img :src="edu.logo" :alt="edu.university" loading="lazy" decoding="async"
                                 class="w-full h-full object-contain filter group-hover:scale-110 transition-transform duration-300">
                         </div>
 
