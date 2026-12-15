@@ -24,7 +24,7 @@
                             <!-- Overlay Skeleton Loading Biar Gambar Ga Patah Pas Load -->
                             <div class="absolute inset-0 bg-slate-800 animate-pulse -z-10"></div>
                             <img :src="project.images?.[0]" :alt="project.title"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async"/>
                         </div>
 
                         <!-- Project Content -->
@@ -116,7 +116,7 @@
 
                                         <div class="h-48 w-full overflow-hidden bg-slate-950">
                                             <img :src="project.images?.[0]" :alt="project.title"
-                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                                         </div>
 
                                         <div class="p-5 flex flex-col flex-grow">
@@ -275,11 +275,11 @@ const projects = [
         title: "Elevate Coffee Web",
         desc: "A full-stack e-commerce web application for Elevate Coffee, engineered with Vue.js and Golang. Integrated via RESTful API, the platform features secure user authentication, a seamless shopping and checkout experience, and a dedicated Admin Dashboard for efficient management of user profiles and menu inventories.",
         images: [
-            "/image/home_caffe.png",
-            "/image/about_caffe.png",
-            "/image/fasilitas.png",
-            "/image/menucafe.png",
-            "/image/promocafe.png"
+            "/image/home_caffe.jpg",
+            "/image/about_caffe.jpg",
+            "/image/fasilitas.jpg",
+            "/image/menucafe.jpg",
+            "/image/promocafe.jpg"
         ],
         tech: ["Vue.js", "Golang"]
     },
@@ -358,11 +358,30 @@ const closeListModal = () => {
     }
 }
 
+const preloadedUrls = new Set()
+
+const preloadImage = (src) => {
+    if (!src || preloadedUrls.has(src)) return
+    preloadedUrls.add(src)
+    const img = new Image()
+    img.src = src
+}
+
+const preloadAdjacentImages = () => {
+    const images = activeProject.value?.images
+    if (!images || images.length <= 1) return
+    const nextIdx = (currentImageIndex.value + 1) % images.length
+    const prevIdx = (currentImageIndex.value - 1 + images.length) % images.length
+    preloadImage(images[nextIdx])
+    preloadImage(images[prevIdx])
+}
+
 const openModal = (project) => {
     activeProject.value = project
     currentImageIndex.value = 0
     isModalOpen.value = true
     document.body.style.overflow = 'hidden'
+    preloadAdjacentImages()
 }
 
 const closeModal = () => {
@@ -379,11 +398,13 @@ const closeModal = () => {
 const nextImage = () => {
     if (!activeProject.value) return
     currentImageIndex.value = (currentImageIndex.value + 1) % activeProject.value.images.length
+    preloadAdjacentImages()
 }
 
 const prevImage = () => {
     if (!activeProject.value) return
     currentImageIndex.value = (currentImageIndex.value - 1 + activeProject.value.images.length) % activeProject.value.images.length
+    preloadAdjacentImages()
 }
 
 const handleEsc = (e) => {
@@ -392,6 +413,12 @@ const handleEsc = (e) => {
             closeModal()
         } else if (isListModalOpen.value) {
             closeListModal()
+        }
+    } else if (isModalOpen.value && activeProject.value?.images?.length > 1) {
+        if (e.key === 'ArrowRight') {
+            nextImage()
+        } else if (e.key === 'ArrowLeft') {
+            prevImage()
         }
     }
 }
