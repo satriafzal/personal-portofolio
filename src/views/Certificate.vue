@@ -23,7 +23,7 @@
             <div class="h-52 w-full overflow-hidden bg-slate-950 relative">
               <div class="absolute inset-0 bg-slate-800 animate-pulse -z-10"></div>
               <img :src="cert.image" :alt="cert.title"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
             </div>
 
             <!-- Certificate Info -->
@@ -105,7 +105,7 @@
                     @click="openCertDetailModal(cert)">
                     
                     <div class="h-48 w-full overflow-hidden bg-slate-950">
-                      <img :src="cert.image" :alt="cert.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                      <img :src="cert.image" :alt="cert.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                     </div>
                     
                     <div class="p-5 flex flex-col flex-grow">
@@ -259,7 +259,7 @@ const certificates = [
     title: "Literasi Digital",
     issuer: "Kementrian Komunikasi Dan Informatika",
     desc: "Active participant in the Digital Literacy program hosted by the Ministry of Communication and Information Technology. Gained crucial insights into safe internet practices, focusing on cyber awareness and strategies to protect families and communities from the risks of online gambling and illegal online loans.",
-    image: "/image/kominfo.png"
+    image: "/image/kominfo.jpg"
   },
   {
     id: 11,
