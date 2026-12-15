@@ -396,6 +396,14 @@ const isDesktopMoreActive = computed(() => DESKTOP_MORE_SECTIONS.includes(active
 const isMobileMoreActive = computed(() => MOBILE_MORE_SECTIONS.includes(activeSection.value))
 
 let dropdownTimer = null
+let rafId = null
+let sectionElements = []
+
+const cacheSectionElements = () => {
+    sectionElements = SECTION_IDS
+        .map((id) => ({ id, el: document.getElementById(id) }))
+        .filter((item) => item.el !== null)
+}
 
 const updateActiveSection = () => {
     const currentScrollY = window.scrollY || document.documentElement.scrollTop
@@ -413,12 +421,14 @@ const updateActiveSection = () => {
         return
     }
 
+    if (sectionElements.length === 0) {
+        cacheSectionElements()
+    }
+
     const triggerLine = clientHeight * 0.35
     let current = 'home'
 
-    for (const id of SECTION_IDS) {
-        const el = document.getElementById(id)
-        if (!el) continue
+    for (const { id, el } of sectionElements) {
         if (el.getBoundingClientRect().top <= triggerLine) {
             current = id
         }
@@ -443,7 +453,7 @@ const toggleCareerDropdown = () => {
     isCareerDropdownOpen.value = !isCareerDropdownOpen.value
 }
 
-const handleScroll = () => {
+const syncScrollState = () => {
     const currentScrollY = window.scrollY || document.documentElement.scrollTop
 
     // 1. Desktop Pill Logic (Selalu terbuka, sedikit lebih ramping saat scroll)
@@ -462,6 +472,13 @@ const handleScroll = () => {
 
     // 3. Scroll Spy Active Section
     updateActiveSection()
+    rafId = null
+}
+
+const handleScroll = () => {
+    if (rafId === null) {
+        rafId = window.requestAnimationFrame(syncScrollState)
+    }
 }
 
 const handleDocumentClick = (event) => {
@@ -471,7 +488,8 @@ const handleDocumentClick = (event) => {
 }
 
 onMounted(() => {
-    handleScroll()
+    cacheSectionElements()
+    syncScrollState()
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', handleScroll, { passive: true })
     document.addEventListener('click', handleDocumentClick)
@@ -482,5 +500,8 @@ onUnmounted(() => {
     window.removeEventListener('resize', handleScroll)
     document.removeEventListener('click', handleDocumentClick)
     clearTimeout(dropdownTimer)
+    if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+    }
 })
 </script>
