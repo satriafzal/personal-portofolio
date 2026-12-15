@@ -12,11 +12,12 @@
                 </h2>
             </div>
 
-            <!-- Projects Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <div v-for="project in projects" :key="project.id" class="gsap-project opacity-0">
+            <!-- Featured Projects Grid (Hanya 3: ID 4 - 6) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
+                <div v-for="project in featuredProjects" :key="project.id" class="gsap-project opacity-0">
                     <div
-                        class="h-full flex flex-col bg-slate-900/60 border border-purple-500/10 border-t-2 border-t-transparent hover:border-t-purple-500 hover:border-purple-500/30 rounded-2xl overflow-hidden backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10 group">
+                        class="h-full flex flex-col bg-slate-900/60 border border-purple-500/10 border-t-2 border-t-transparent hover:border-t-purple-500 hover:border-purple-500/30 rounded-2xl overflow-hidden backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10 group cursor-pointer"
+                        @click="openModal(project)">
 
                         <!-- Thumbnail Gambar -->
                         <div class="h-52 w-full overflow-hidden bg-slate-950 relative">
@@ -28,7 +29,7 @@
 
                         <!-- Project Content -->
                         <div class="p-6 flex flex-col flex-grow">
-                            <h3 class="text-white text-xl font-bold mb-3">
+                            <h3 class="text-white text-xl font-bold mb-3 group-hover:text-purple-300 transition-colors">
                                 {{ project.title }}
                             </h3>
 
@@ -45,8 +46,8 @@
                             </div>
 
                             <!-- View Project Button -->
-                            <button @click="openModal(project)"
-                                class="text-purple-300 hover:text-purple-200 text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-200 self-start group/btn">
+                            <button type="button" @click.stop="openModal(project)"
+                                class="text-purple-300 hover:text-purple-200 text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-200 self-start group/btn cursor-pointer">
                                 View Project
                                 <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-200"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,9 +61,101 @@
                 </div>
             </div>
 
+            <!-- View All Button -->
+            <div class="gsap-btn opacity-0 flex justify-center">
+                <button type="button" @click="openListModal"
+                    class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900/80 border border-purple-500/30 text-purple-300 hover:text-white hover:border-purple-500 hover:bg-purple-600/20 transition-all duration-300 font-semibold tracking-wide shadow-lg shadow-purple-900/20 hover:-translate-y-1 cursor-pointer">
+                    View All Projects
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </button>
+            </div>
+
         </div>
 
-        <!-- MODAL PROJECT POPUP -->
+        <!-- MODAL 1: ALL PROJECTS LIST -->
+        <Teleport to="body">
+            <Transition
+                enter-active-class="transition ease-out duration-300"
+                enter-from-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                enter-to-class="opacity-100 translate-y-0 sm:scale-100"
+                leave-active-class="transition ease-in duration-200"
+                leave-from-class="opacity-100 translate-y-0 sm:scale-100"
+                leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            >
+                <div v-if="isListModalOpen"
+                    class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md"
+                    @click="closeListModal">
+
+                    <!-- Modal Container -->
+                    <div class="bg-slate-900 border border-purple-500/20 rounded-3xl overflow-hidden w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl shadow-purple-500/20"
+                        @click.stop>
+
+                        <!-- Modal Header -->
+                        <div class="flex items-center justify-between p-6 border-b border-purple-500/10 bg-slate-900/95 sticky top-0 z-10">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">All Projects</h3>
+                                <p class="text-purple-400 text-sm mt-1">Explore my complete portfolio &amp; development works</p>
+                            </div>
+                            <button type="button" @click="closeListModal"
+                                class="p-2 bg-slate-800 text-white rounded-full hover:bg-purple-600 hover:rotate-90 transition-all duration-300 cursor-pointer">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Modal Scrollable Content -->
+                        <div class="p-6 overflow-y-auto bg-slate-950/50">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div v-for="project in projects" :key="project.id">
+                                    <div
+                                        class="h-full flex flex-col bg-slate-900 border border-purple-500/10 rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all duration-300 group cursor-pointer"
+                                        @click="openModal(project)">
+
+                                        <div class="h-48 w-full overflow-hidden bg-slate-950">
+                                            <img :src="project.images?.[0]" :alt="project.title"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                                        </div>
+
+                                        <div class="p-5 flex flex-col flex-grow">
+                                            <h4 class="text-white font-bold mb-2 text-lg group-hover:text-purple-300 transition-colors">
+                                                {{ project.title }}
+                                            </h4>
+                                            <p class="text-slate-400 text-xs leading-relaxed mb-4 line-clamp-2">
+                                                {{ project.desc }}
+                                            </p>
+
+                                            <!-- Tech Badges -->
+                                            <div class="flex flex-wrap gap-1.5 mb-4 mt-auto">
+                                                <span v-for="tech in project.tech" :key="tech"
+                                                    class="bg-purple-500/10 text-purple-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-purple-500/20">
+                                                    {{ tech }}
+                                                </span>
+                                            </div>
+
+                                            <span
+                                                class="text-purple-300 text-xs font-semibold inline-flex items-center gap-1.5 group-hover:text-purple-200">
+                                                View Project
+                                                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-200"
+                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M5 12h14m-7-7l7 7-7 7"></path>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </Transition>
+        </Teleport>
+
+        <!-- MODAL 2: PROJECT DETAIL POPUP -->
         <Teleport to="body">
             <Transition
               enter-active-class="transition ease-out duration-300"
@@ -73,12 +166,13 @@
               leave-to-class="opacity-0 scale-95"
             >
                 <div v-if="isModalOpen"
-                    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+                    class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl"
                     @click="closeModal">
                     
                     <!-- Close Button -->
                     <button
-                        class="absolute top-4 right-4 z-[60] p-2 bg-slate-800 text-white rounded-full hover:bg-purple-600 hover:rotate-90 transition-all duration-300 shadow-lg"
+                        type="button"
+                        class="absolute top-4 right-4 z-[90] p-2 bg-slate-800/80 text-white rounded-full hover:bg-purple-600 hover:rotate-90 transition-all duration-300 shadow-lg cursor-pointer"
                         @click.stop="closeModal">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -94,21 +188,21 @@
                             class="relative h-64 sm:h-96 bg-slate-950 flex items-center justify-center overflow-hidden shrink-0 group/slider">
                             
                             <!-- Main Image -->
-                            <img :src="activeProject.images[currentImageIndex]"
-                                class="w-full h-full object-contain p-4 transition-all duration-300" :alt="activeProject.title">
+                            <img :src="activeProject?.images?.[currentImageIndex]"
+                                class="w-full h-full object-contain p-4 transition-all duration-300" :alt="activeProject?.title">
 
                             <!-- Navigation Controls -->
-                            <template v-if="activeProject.images.length > 1">
-                                <button @click="prevImage"
-                                    class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 hover:bg-purple-600 text-white transition-colors duration-200 opacity-0 group-hover/slider:opacity-100 focus:opacity-100">
+                            <template v-if="activeProject?.images?.length > 1">
+                                <button type="button" @click="prevImage"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 hover:bg-purple-600 text-white transition-colors duration-200 opacity-0 group-hover/slider:opacity-100 focus:opacity-100 cursor-pointer">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M15 19l-7-7 7-7"></path>
                                     </svg>
                                 </button>
 
-                                <button @click="nextImage"
-                                    class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 hover:bg-purple-600 text-white transition-colors duration-200 opacity-0 group-hover/slider:opacity-100 focus:opacity-100">
+                                <button type="button" @click="nextImage"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 hover:bg-purple-600 text-white transition-colors duration-200 opacity-0 group-hover/slider:opacity-100 focus:opacity-100 cursor-pointer">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 5l7 7-7 7"></path>
@@ -119,8 +213,9 @@
                                 <div
                                     class="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-wrap justify-center max-w-[80%] gap-1.5 px-3 py-1 bg-slate-900/60 rounded-full backdrop-blur-sm">
                                     <button v-for="(_, index) in activeProject.images" :key="index"
+                                        type="button"
                                         @click="currentImageIndex = index"
-                                        class="w-2 h-2 rounded-full transition-all duration-300"
+                                        class="w-2 h-2 rounded-full transition-all duration-300 cursor-pointer"
                                         :class="currentImageIndex === index ? 'bg-purple-500 w-4' : 'bg-slate-500/50 hover:bg-slate-400'"></button>
                                 </div>
                             </template>
@@ -129,18 +224,18 @@
                         <!-- Info Details -->
                         <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
                             <h3 class="text-2xl font-bold text-white">
-                                {{ activeProject.title }}
+                                {{ activeProject?.title }}
                             </h3>
 
                             <div class="flex flex-wrap gap-2">
-                                <span v-for="tech in activeProject.tech" :key="tech"
+                                <span v-for="tech in activeProject?.tech" :key="tech"
                                     class="bg-purple-500/10 text-purple-300 text-xs font-semibold px-3 py-1 rounded-full border border-purple-500/20">
                                     {{ tech }}
                                 </span>
                             </div>
 
                             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                                {{ activeProject.desc }}
+                                {{ activeProject?.desc }}
                             </p>
                         </div>
 
@@ -152,7 +247,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 
@@ -228,13 +323,40 @@ const projects = [
         ],
         tech: ["Vue.js", "Laravel","Tailwind CSS"]
     },
+    {
+        id: 6,
+        title: "Stepora — Curated Sneakers E-Commerce & Catalog Platform",
+        desc: "Stepora is a full-stack sneakers e-commerce platform that blends an editorial streetwear storefront with an advanced multi-brand catalog featuring real-time filtering by gender, brand, category, colorway, EU sizing, and price range. Engineered end-to-end through an advanced Vibe Coding workflow powered by the Antigravity AI agent—leveraging structured Markdown PRDs, rapid UI/UX iteration, and architectural code auditing to deliver a seamless shopping cart, order lifecycle, and admin management system.",
+        images: [
+            "/image/sneakers.jpeg",
+        ],
+        tech: ["Vue.js", "Laravel","Tailwind CSS"]
+    },
     
 ]
 
+// Featured 3 item (ID 4 sampai 6)
+const featuredProjects = computed(() =>
+    projects.filter((project) => project.id >= 4 && project.id <= 6)
+)
+
 // --- MESIN MODAL & SLIDER ---
+const isListModalOpen = ref(false)
 const isModalOpen = ref(false)
 const activeProject = ref(null)
 const currentImageIndex = ref(0)
+
+const openListModal = () => {
+    isListModalOpen.value = true
+    document.body.style.overflow = 'hidden'
+}
+
+const closeListModal = () => {
+    isListModalOpen.value = false
+    if (!isModalOpen.value) {
+        document.body.style.overflow = 'auto'
+    }
+}
 
 const openModal = (project) => {
     activeProject.value = project
@@ -249,7 +371,9 @@ const closeModal = () => {
         activeProject.value = null
         currentImageIndex.value = 0
     }, 300)
-    document.body.style.overflow = 'auto'
+    if (!isListModalOpen.value) {
+        document.body.style.overflow = 'auto'
+    }
 }
 
 const nextImage = () => {
@@ -263,8 +387,12 @@ const prevImage = () => {
 }
 
 const handleEsc = (e) => {
-    if (e.key === 'Escape' && isModalOpen.value) {
-        closeModal()
+    if (e.key === 'Escape') {
+        if (isModalOpen.value) {
+            closeModal()
+        } else if (isListModalOpen.value) {
+            closeListModal()
+        }
     }
 }
 
@@ -300,6 +428,22 @@ onMounted(() => {
                 duration: 0.8,
                 stagger: 0.2,
                 ease: 'back.out(1.2)'
+            }
+        )
+
+        // Animasi Button Lihat Project Lainnya
+        gsap.fromTo('.gsap-btn',
+            { opacity: 0, scale: 0.9 },
+            {
+                scrollTrigger: {
+                    trigger: '.gsap-btn',
+                    start: 'top 90%',
+                },
+                opacity: 1,
+                scale: 1,
+                duration: 0.6,
+                ease: 'back.out(1.5)',
+                delay: 0.4
             }
         )
     }, projectsRef.value)

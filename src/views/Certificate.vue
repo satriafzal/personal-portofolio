@@ -59,8 +59,8 @@
       <!-- View All Button -->
       <div class="gsap-btn opacity-0 flex justify-center">
         <button @click="openListModal"
-          class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900/80 border border-purple-500/30 text-purple-300 hover:text-white hover:border-purple-500 hover:bg-purple-600/20 transition-all duration-300 font-semibold tracking-wide shadow-lg shadow-purple-900/20 hover:-translate-y-1">
-          Lihat Sertifikat Lainnya
+          class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900/80 border border-purple-500/30 text-purple-300 hover:text-white hover:border-purple-500 hover:bg-purple-600/20 transition-all duration-300 font-semibold tracking-wide shadow-lg shadow-purple-900/20 hover:-translate-y-1 cursor-pointer">
+          View All Certificates
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
         </button>
       </div>

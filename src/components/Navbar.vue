@@ -13,10 +13,8 @@
                 ]" @mouseenter="handlePillMouseEnter" @mouseleave="handlePillMouseLeave">
                 <!-- Logo / Brand (Kiri) -->
                 <a href="#home"
-                    class="flex items-center gap-2 text-white font-bold text-sm tracking-tight hover:text-purple-300 transition-colors shrink-0 no-underline py-1">
-                    <span
-                        class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse shadow-sm shadow-purple-400"></span>
-                    <span>Satriafzal<span class="text-purple-400">.dev</span></span>
+                    class="flex items-center text-white font-bold text-sm tracking-tight hover:text-purple-300 transition-colors shrink-0 no-underline py-1">
+                    <span>satriafzal<span class="text-purple-400">.dev</span></span>
                 </a>
 
                 <!-- Indicator Mini Pill saat Compact (Scroll) -->
@@ -143,8 +141,7 @@
         <!-- ========================================== -->
         <header class="md:hidden fixed top-3 left-4 z-40">
             <a href="#home"
-                class="inline-flex items-center gap-2 bg-slate-950/80 backdrop-blur-xl border border-purple-500/25 px-3.5 py-1.5 rounded-full text-white font-bold text-xs tracking-tight shadow-lg shadow-purple-950/30 no-underline">
-                <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+                class="inline-flex items-center bg-slate-950/80 backdrop-blur-xl border border-purple-500/25 px-3.5 py-1.5 rounded-full text-white font-bold text-xs tracking-tight shadow-lg shadow-purple-950/30 no-underline">
                 <span>Satriafzal<span class="text-purple-400">.dev</span></span>
             </a>
         </header>
