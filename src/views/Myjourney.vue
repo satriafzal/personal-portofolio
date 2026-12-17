@@ -3,12 +3,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <!-- Header Section -->
-            <!-- Cabut data-aos, tambahin class gsap-header dan opacity-0 -->
             <div class="gsap-header opacity-0 mb-12 sm:mb-16">
-                <p class="text-purple-400 font-semibold text-sm tracking-wider uppercase mb-1">
+                <p class="text-purple-600 dark:text-purple-400 font-semibold text-sm tracking-wider uppercase mb-1">
                     My Path
                 </p>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     My Journey
                 </h2>
             </div>
@@ -17,38 +16,37 @@
             <div class="relative pl-2 sm:pl-4">
 
                 <!-- Garis Vertikal Timeline -->
-                <div class="absolute top-0 bottom-0 left-[15px] sm:left-[19px] w-[2px] bg-purple-500/20 rounded-full">
+                <div class="absolute top-0 bottom-0 left-[15px] sm:left-[19px] w-[2px] bg-purple-300/70 dark:bg-purple-500/20 rounded-full">
                 </div>
 
                 <!-- Looping Data Journey -->
-                <!-- Cabut data-aos="fade-up", tambahin class gsap-item dan opacity-0 -->
                 <div v-for="(item, index) in journeyList" :key="index" class="gsap-item opacity-0 relative mb-10 sm:mb-12 group">
                     
                     <!-- Titik Ungu Glowing di Garis -->
                     <div
-                        class="absolute top-6 left-0 sm:left-[2px] -translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 bg-slate-950 border-4 border-purple-500 rounded-full z-10 shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-125 transition-transform duration-300">
+                        class="absolute top-6 left-0 sm:left-[2px] -translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 bg-white dark:bg-slate-950 border-4 border-purple-600 dark:border-purple-500 rounded-full z-10 shadow-[0_0_15px_rgba(168,85,247,0.45)] dark:shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-125 transition-transform duration-300">
                     </div>
 
                     <!-- Isi Card -->
                     <div
-                        class="ml-8 sm:ml-12 p-6 sm:p-8 bg-slate-900/60 border border-purple-500/10 border-t-2 border-t-transparent hover:border-t-purple-500 hover:border-purple-500/30 rounded-2xl backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10">
+                        class="ml-8 sm:ml-12 p-6 sm:p-8 bg-white/85 dark:bg-slate-900/60 border border-purple-200/70 dark:border-purple-500/10 border-t-2 border-t-transparent hover:border-t-purple-600 dark:hover:border-t-purple-500 hover:border-purple-300 dark:hover:border-purple-500/30 rounded-2xl backdrop-blur-md shadow-lg shadow-purple-500/5 dark:shadow-none transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/15 dark:hover:shadow-purple-500/10">
 
                         <div class="mb-3">
                             <span
-                                class="inline-block bg-purple-500/10 text-purple-300 text-xs font-bold px-3.5 py-1.5 rounded-full border border-purple-500/20">
+                                class="inline-block bg-purple-100/80 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-bold px-3.5 py-1.5 rounded-full border border-purple-200 dark:border-purple-500/20">
                                 {{ item.period }}
                             </span>
                         </div>
 
-                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1">
                             {{ item.title }}
                         </h3>
 
-                        <p class="text-purple-400 font-semibold text-sm sm:text-base mb-3">
+                        <p class="text-purple-600 dark:text-purple-400 font-semibold text-sm sm:text-base mb-3">
                             {{ item.role }}
                         </p>
 
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
                             {{ item.desc }}
                         </p>
 
