@@ -20,6 +20,22 @@ const applyTheme = (dark) => {
   }
 }
 
+const applyThemeInstant = (dark) => {
+  if (typeof document === 'undefined') {
+    isDark.value = dark
+    return
+  }
+
+  const root = document.documentElement
+  root.classList.add('theme-switching')
+  applyTheme(dark)
+  // Paksa flush 1 frame agar perubahan warna langsung selesai sebelum transition aktif lagi
+  void window.getComputedStyle(root).opacity
+  window.requestAnimationFrame(() => {
+    root.classList.remove('theme-switching')
+  })
+}
+
 export const initTheme = () => {
   if (isInitialized || typeof window === 'undefined') return
   isInitialized = true
@@ -37,7 +53,7 @@ export const initTheme = () => {
   const handleSystemChange = (event) => {
     const manualChoice = localStorage.getItem(STORAGE_KEY)
     if (!manualChoice) {
-      applyTheme(event.matches)
+      applyThemeInstant(event.matches)
     }
   }
 
@@ -54,7 +70,23 @@ export const useTheme = () => {
   const toggleTheme = () => {
     const nextDark = !isDark.value
     localStorage.setItem(STORAGE_KEY, nextDark ? 'dark' : 'light')
-    applyTheme(nextDark)
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (typeof document.startViewTransition === 'function' && !prefersReducedMotion) {
+      const root = document.documentElement
+      root.classList.add('theme-switching')
+
+      const transition = document.startViewTransition(() => {
+        applyTheme(nextDark)
+      })
+
+      transition.finished.finally(() => {
+        root.classList.remove('theme-switching')
+      })
+    } else {
+      applyThemeInstant(nextDark)
+    }
   }
 
   return {
