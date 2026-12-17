@@ -4,10 +4,10 @@
 
             <!-- Header Section -->
             <div class="gsap-header opacity-0 mb-12 sm:mb-16">
-                <p class="text-purple-400 font-semibold text-sm tracking-wider uppercase mb-1">
+                <p class="text-purple-600 dark:text-purple-400 font-semibold text-sm tracking-wider uppercase mb-1">
                     My Portfolio
                 </p>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     Selected Projects
                 </h2>
             </div>
@@ -16,38 +16,38 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
                 <div v-for="project in featuredProjects" :key="project.id" class="gsap-project opacity-0">
                     <div
-                        class="h-full flex flex-col bg-slate-900/60 border border-purple-500/10 border-t-2 border-t-transparent hover:border-t-purple-500 hover:border-purple-500/30 rounded-2xl overflow-hidden backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10 group cursor-pointer"
+                        class="h-full flex flex-col bg-white/85 dark:bg-slate-900/60 border border-purple-200/70 dark:border-purple-500/10 border-t-2 border-t-transparent hover:border-t-purple-600 dark:hover:border-t-purple-500 hover:border-purple-300 dark:hover:border-purple-500/30 rounded-2xl overflow-hidden backdrop-blur-md shadow-lg shadow-purple-500/5 dark:shadow-none transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/15 dark:hover:shadow-purple-500/10 group cursor-pointer"
                         @click="openModal(project)">
 
                         <!-- Thumbnail Gambar -->
-                        <div class="h-52 w-full overflow-hidden bg-slate-950 relative">
+                        <div class="h-52 w-full overflow-hidden bg-slate-100 dark:bg-slate-950 relative">
                             <!-- Overlay Skeleton Loading Biar Gambar Ga Patah Pas Load -->
-                            <div class="absolute inset-0 bg-slate-800 animate-pulse -z-10"></div>
+                            <div class="absolute inset-0 bg-purple-100 dark:bg-slate-800 animate-pulse -z-10"></div>
                             <img :src="project.images?.[0]" :alt="project.title"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async"/>
                         </div>
 
                         <!-- Project Content -->
                         <div class="p-6 flex flex-col flex-grow">
-                            <h3 class="text-white text-xl font-bold mb-3 group-hover:text-purple-300 transition-colors">
+                            <h3 class="text-slate-900 dark:text-white text-xl font-bold mb-3 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
                                 {{ project.title }}
                             </h3>
 
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6 line-clamp-3">
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 line-clamp-3">
                                 {{ project.desc }}
                             </p>
 
                             <!-- Tech Badges -->
                             <div class="flex flex-wrap gap-2 mb-6 mt-auto">
                                 <span v-for="tech in project.tech" :key="tech"
-                                    class="bg-purple-500/10 text-purple-300 text-xs font-semibold px-3 py-1 rounded-full border border-purple-500/20">
+                                    class="bg-purple-100/80 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold px-3 py-1 rounded-full border border-purple-200 dark:border-purple-500/20">
                                     {{ tech }}
                                 </span>
                             </div>
 
                             <!-- View Project Button -->
                             <button type="button" @click.stop="openModal(project)"
-                                class="text-purple-300 hover:text-purple-200 text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-200 self-start group/btn cursor-pointer">
+                                class="text-purple-600 dark:text-purple-300 hover:text-purple-700 dark:hover:text-purple-200 text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-200 self-start group/btn cursor-pointer">
                                 View Project
                                 <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-200"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +64,7 @@
             <!-- View All Button -->
             <div class="gsap-btn opacity-0 flex justify-center">
                 <button type="button" @click="openListModal"
-                    class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900/80 border border-purple-500/30 text-purple-300 hover:text-white hover:border-purple-500 hover:bg-purple-600/20 transition-all duration-300 font-semibold tracking-wide shadow-lg shadow-purple-900/20 hover:-translate-y-1 cursor-pointer">
+                    class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white/90 dark:bg-slate-900/80 border border-purple-300 dark:border-purple-500/30 text-purple-700 dark:text-purple-300 hover:text-white hover:border-purple-600 dark:hover:border-purple-500 hover:bg-purple-600 dark:hover:bg-purple-600/20 transition-all duration-300 font-semibold tracking-wide shadow-lg shadow-purple-500/10 dark:shadow-purple-900/20 hover:-translate-y-1 cursor-pointer">
                     View All Projects
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
@@ -85,21 +85,21 @@
                 leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
                 <div v-if="isListModalOpen"
-                    class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md"
+                    class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-900/55 dark:bg-slate-950/85 backdrop-blur-md"
                     @click="closeListModal">
 
                     <!-- Modal Container -->
-                    <div class="bg-slate-900 border border-purple-500/20 rounded-3xl overflow-hidden w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl shadow-purple-500/20"
+                    <div class="bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/20 rounded-3xl overflow-hidden w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl shadow-purple-500/20"
                         @click.stop>
 
                         <!-- Modal Header -->
-                        <div class="flex items-center justify-between p-6 border-b border-purple-500/10 bg-slate-900/95 sticky top-0 z-10">
+                        <div class="flex items-center justify-between p-6 border-b border-purple-100 dark:border-purple-500/10 bg-white/95 dark:bg-slate-900/95 sticky top-0 z-10">
                             <div>
-                                <h3 class="text-2xl font-bold text-white">All Projects</h3>
-                                <p class="text-purple-400 text-sm mt-1">Explore my complete portfolio &amp; development works</p>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">All Projects</h3>
+                                <p class="text-purple-600 dark:text-purple-400 text-sm mt-1">Explore my complete portfolio &amp; development works</p>
                             </div>
                             <button type="button" @click="closeListModal"
-                                class="p-2 bg-slate-800 text-white rounded-full hover:bg-purple-600 hover:rotate-90 transition-all duration-300 cursor-pointer">
+                                class="p-2 bg-purple-100 dark:bg-slate-800 text-slate-700 dark:text-white rounded-full hover:bg-purple-600 hover:text-white hover:rotate-90 transition-all duration-300 cursor-pointer">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                                 </svg>
@@ -107,36 +107,36 @@
                         </div>
 
                         <!-- Modal Scrollable Content -->
-                        <div class="p-6 overflow-y-auto bg-slate-950/50">
+                        <div class="p-6 overflow-y-auto bg-purple-50/40 dark:bg-slate-950/50">
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 <div v-for="project in projects" :key="project.id">
                                     <div
-                                        class="h-full flex flex-col bg-slate-900 border border-purple-500/10 rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all duration-300 group cursor-pointer"
+                                        class="h-full flex flex-col bg-white dark:bg-slate-900 border border-purple-200/70 dark:border-purple-500/10 rounded-2xl overflow-hidden hover:border-purple-400 dark:hover:border-purple-500/50 shadow-sm hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300 group cursor-pointer"
                                         @click="openModal(project)">
 
-                                        <div class="h-48 w-full overflow-hidden bg-slate-950">
+                                        <div class="h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
                                             <img :src="project.images?.[0]" :alt="project.title"
                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                                         </div>
 
                                         <div class="p-5 flex flex-col flex-grow">
-                                            <h4 class="text-white font-bold mb-2 text-lg group-hover:text-purple-300 transition-colors">
+                                            <h4 class="text-slate-900 dark:text-white font-bold mb-2 text-lg group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
                                                 {{ project.title }}
                                             </h4>
-                                            <p class="text-slate-400 text-xs leading-relaxed mb-4 line-clamp-2">
+                                            <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4 line-clamp-2">
                                                 {{ project.desc }}
                                             </p>
 
                                             <!-- Tech Badges -->
                                             <div class="flex flex-wrap gap-1.5 mb-4 mt-auto">
                                                 <span v-for="tech in project.tech" :key="tech"
-                                                    class="bg-purple-500/10 text-purple-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-purple-500/20">
+                                                    class="bg-purple-100/80 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-purple-200 dark:border-purple-500/20">
                                                     {{ tech }}
                                                 </span>
                                             </div>
 
                                             <span
-                                                class="text-purple-300 text-xs font-semibold inline-flex items-center gap-1.5 group-hover:text-purple-200">
+                                                class="text-purple-600 dark:text-purple-300 text-xs font-semibold inline-flex items-center gap-1.5 group-hover:text-purple-700 dark:group-hover:text-purple-200">
                                                 View Project
                                                 <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-200"
                                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -166,13 +166,13 @@
               leave-to-class="opacity-0 scale-95"
             >
                 <div v-if="isModalOpen"
-                    class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl"
+                    class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/65 dark:bg-slate-950/90 backdrop-blur-xl"
                     @click="closeModal">
                     
                     <!-- Close Button -->
                     <button
                         type="button"
-                        class="absolute top-4 right-4 z-[90] p-2 bg-slate-800/80 text-white rounded-full hover:bg-purple-600 hover:rotate-90 transition-all duration-300 shadow-lg cursor-pointer"
+                        class="absolute top-4 right-4 z-[90] p-2 bg-white/90 dark:bg-slate-800/80 text-slate-800 dark:text-white rounded-full hover:bg-purple-600 hover:text-white hover:rotate-90 transition-all duration-300 shadow-lg cursor-pointer"
                         @click.stop="closeModal">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -180,12 +180,12 @@
                     </button>
 
                     <!-- Modal Content Container -->
-                    <div class="bg-slate-900 border border-purple-500/20 rounded-2xl overflow-hidden max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl shadow-purple-500/10"
+                    <div class="bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/20 rounded-2xl overflow-hidden max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl shadow-purple-500/20 dark:shadow-purple-500/10"
                         @click.stop>
 
                         <!-- Image Slider / Viewer (Top Half) -->
                         <div
-                            class="relative h-64 sm:h-96 bg-slate-950 flex items-center justify-center overflow-hidden shrink-0 group/slider">
+                            class="relative h-64 sm:h-96 bg-slate-100 dark:bg-slate-950 flex items-center justify-center overflow-hidden shrink-0 group/slider border-b border-purple-100 dark:border-slate-800">
                             
                             <!-- Main Image -->
                             <img :src="activeProject?.images?.[currentImageIndex]"
@@ -216,25 +216,25 @@
                                         type="button"
                                         @click="currentImageIndex = index"
                                         class="w-2 h-2 rounded-full transition-all duration-300 cursor-pointer"
-                                        :class="currentImageIndex === index ? 'bg-purple-500 w-4' : 'bg-slate-500/50 hover:bg-slate-400'"></button>
+                                        :class="currentImageIndex === index ? 'bg-purple-400 dark:bg-purple-500 w-4' : 'bg-white/60 dark:bg-slate-500/50 hover:bg-white dark:hover:bg-slate-400'"></button>
                                 </div>
                             </template>
                         </div>
 
                         <!-- Info Details -->
                         <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
-                            <h3 class="text-2xl font-bold text-white">
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">
                                 {{ activeProject?.title }}
                             </h3>
 
                             <div class="flex flex-wrap gap-2">
                                 <span v-for="tech in activeProject?.tech" :key="tech"
-                                    class="bg-purple-500/10 text-purple-300 text-xs font-semibold px-3 py-1 rounded-full border border-purple-500/20">
+                                    class="bg-purple-100/80 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold px-3 py-1 rounded-full border border-purple-200 dark:border-purple-500/20">
                                     {{ tech }}
                                 </span>
                             </div>
 
-                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
                                 {{ activeProject?.desc }}
                             </p>
                         </div>
