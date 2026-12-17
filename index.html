@@ -10,6 +10,19 @@
     <meta name="theme-color" content="#120c1f">
     <meta name="description" content="Satria Afzal Zaydan — Full-Stack Web Developer specialized in Vue.js, Laravel, PHP, and Tailwind CSS. Explore selected projects, certificates, and experience.">
     <title>Satriafzal | Portfolio</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#120c1f' : '#f8f7fc');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
