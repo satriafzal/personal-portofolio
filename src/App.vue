@@ -44,11 +44,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-[#120c1f] text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-purple-500 selection:text-white">
+  <div class="relative min-h-screen bg-[#f8f7fc] dark:bg-[#120c1f] text-slate-900 dark:text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-purple-500 selection:text-white transition-colors duration-300">
     <!-- Top Scroll Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-[3px] z-[55] pointer-events-none bg-slate-900/30">
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-[55] pointer-events-none bg-purple-200/50 dark:bg-slate-900/30">
       <div
-        class="h-full w-full origin-left bg-gradient-to-r from-purple-500 via-indigo-500 to-fuchsia-400 shadow-[0_0_10px_rgba(168,85,247,0.75)] will-change-transform"
+        class="h-full w-full origin-left bg-gradient-to-r from-purple-600 via-indigo-500 to-fuchsia-500 dark:from-purple-500 dark:via-indigo-500 dark:to-fuchsia-400 shadow-[0_0_10px_rgba(168,85,247,0.55)] dark:shadow-[0_0_10px_rgba(168,85,247,0.75)] will-change-transform"
         :style="{ transform: `scaleX(${scrollProgress})` }"
       ></div>
     </div>
@@ -86,23 +86,42 @@ html {
 
 .bg-dot-pattern {
   background-image:
-    radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px),
-    linear-gradient(to right, rgba(168, 85, 247, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+    radial-gradient(rgba(124, 58, 237, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
   background-size: 28px 28px, 56px 56px, 56px 56px;
   mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 55%, transparent 100%);
 }
 
+.dark .bg-dot-pattern {
+  background-image:
+    radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(168, 85, 247, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+}
+
 .ambient-orb-top-right {
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.16) 0%, rgba(79, 70, 229, 0.05) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.04) 42%, transparent 70%);
 }
 
 .ambient-orb-mid-left {
-  background: radial-gradient(circle, rgba(126, 34, 206, 0.14) 0%, rgba(126, 34, 206, 0.04) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0.03) 42%, transparent 70%);
 }
 
 .ambient-orb-bottom-right {
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.09) 0%, rgba(217, 70, 239, 0.025) 42%, transparent 70%);
+}
+
+.dark .ambient-orb-top-right {
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.16) 0%, rgba(79, 70, 229, 0.05) 40%, transparent 70%);
+}
+
+.dark .ambient-orb-mid-left {
+  background: radial-gradient(circle, rgba(126, 34, 206, 0.14) 0%, rgba(126, 34, 206, 0.04) 40%, transparent 70%);
+}
+
+.dark .ambient-orb-bottom-right {
   background: radial-gradient(circle, rgba(192, 38, 211, 0.11) 0%, rgba(192, 38, 211, 0.03) 40%, transparent 70%);
 }
 </style>
