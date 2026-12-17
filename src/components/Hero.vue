@@ -16,25 +16,25 @@
         <div class="text-left flex flex-col justify-center">
 
           <div
-            class="gsap-text opacity-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 mb-4 sm:mb-5 w-fit">
-            <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-            <span class="text-purple-400 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+            class="gsap-text opacity-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100/80 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 mb-4 sm:mb-5 w-fit">
+            <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-500 animate-pulse"></span>
+            <span class="text-purple-700 dark:text-purple-400 text-xs sm:text-sm font-semibold tracking-wide uppercase">
               Available for Freelance & Work
             </span>
           </div>
 
           <h1
-            class="gsap-text opacity-0 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
+            class="gsap-text opacity-0 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
             Hi, I'm <br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-500">
               Satria Afzal Zaydan
             </span>
           </h1>
 
-          <p class="gsap-text opacity-0 text-slate-400 text-base sm:text-lg leading-relaxed mb-6 sm:mb-7 max-w-xl">
+          <p class="gsap-text opacity-0 text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-6 sm:mb-7 max-w-xl">
             Passionate Full-Stack Web Developer specialized in building responsive user interfaces with <span
-              class="text-white font-medium">Vue.js</span> and robust backend systems powered by <span
-              class="text-white font-medium">Laravel & PHP</span>. Turning complex problems into sleek, production-ready
+              class="text-slate-900 dark:text-white font-medium">Vue.js</span> and robust backend systems powered by <span
+              class="text-slate-900 dark:text-white font-medium">Laravel & PHP</span>. Turning complex problems into sleek, production-ready
             solutions.
           </p>
 
@@ -50,7 +50,7 @@
 
             <a href="https://www.linkedin.com/in/satria-afzal-zaydan-64a190308" target="_blank"
               rel="noopener noreferrer"
-              class="gsap-btn opacity-0 relative z-30 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/80 border border-purple-500/20 text-slate-300 hover:text-white hover:border-purple-500/50 hover:bg-purple-500/10 transition-all duration-300 transform hover:-translate-y-1">
+              class="gsap-btn opacity-0 relative z-30 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/85 dark:bg-slate-900/80 border border-purple-200 dark:border-purple-500/20 text-slate-700 dark:text-slate-300 hover:text-purple-700 dark:hover:text-white hover:border-purple-400 dark:hover:border-purple-500/50 hover:bg-purple-50 dark:hover:bg-purple-500/10 shadow-sm shadow-purple-500/5 transition-all duration-300 transform hover:-translate-y-1">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z">
@@ -61,11 +61,11 @@
           </div>
         </div>
 
-        <!-- BAGIAN KANAN: Card Code Editor (Statis + Hover Smooth) -->
+        <!-- BAGIAN KANAN: Card Code Editor (Tetap Dark IDE biar kontras & standout) -->
         <div class="lg:text-right flex justify-center lg:justify-end perspective-1000">
 
           <div
-            class="gsap-image opacity-0 relative w-full max-w-lg bg-[#0d1117] border border-slate-700/50 hover:border-purple-500/40 rounded-2xl overflow-hidden shadow-2xl shadow-purple-500/10 hover:shadow-purple-500/20 transition-all duration-300 hover:-translate-y-2 text-left">
+            class="gsap-image opacity-0 relative w-full max-w-lg bg-[#0d1117] border border-purple-200/80 dark:border-slate-700/50 hover:border-purple-500/50 dark:hover:border-purple-500/40 rounded-2xl overflow-hidden shadow-2xl shadow-purple-900/20 dark:shadow-purple-500/10 hover:shadow-purple-900/30 dark:hover:shadow-purple-500/20 transition-all duration-300 hover:-translate-y-2 text-left">
 
             <!-- Window Header (Mac style) -->
             <div class="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-slate-700/50">
