@@ -4,10 +4,10 @@
 
             <!-- Header Section -->
             <div class="gsap-edu-header opacity-0 mb-12 sm:mb-16">
-                <p class="text-purple-400 font-semibold text-sm tracking-wider uppercase mb-1">
+                <p class="text-purple-600 dark:text-purple-400 font-semibold text-sm tracking-wider uppercase mb-1">
                     Academic Background
                 </p>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     Education
                 </h2>
             </div>
@@ -17,11 +17,11 @@
 
                 <div v-for="edu in educationList" :key="edu.id" class="gsap-edu-card opacity-0">
                     <div
-                        class="flex flex-col sm:flex-row gap-6 sm:gap-8 p-6 sm:p-8 bg-slate-900/60 border border-purple-500/10 border-l-4 border-l-transparent hover:border-l-purple-500 hover:border-purple-500/30 rounded-2xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 group">
+                        class="flex flex-col sm:flex-row gap-6 sm:gap-8 p-6 sm:p-8 bg-white/85 dark:bg-slate-900/60 border border-purple-200/70 dark:border-purple-500/10 border-l-4 border-l-transparent hover:border-l-purple-600 dark:hover:border-l-purple-500 hover:border-purple-300 dark:hover:border-purple-500/30 rounded-2xl backdrop-blur-md shadow-lg shadow-purple-500/5 dark:shadow-none transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/15 dark:hover:shadow-purple-500/10 group">
 
                         <!-- Logo Kampus / Instansi -->
                         <div
-                            class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-slate-950/80 border border-slate-700/50 rounded-xl p-3 flex items-center justify-center shadow-inner">
+                            class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-purple-50/80 dark:bg-slate-950/80 border border-purple-200/80 dark:border-slate-700/50 rounded-xl p-3 flex items-center justify-center shadow-inner">
                             <img :src="edu.logo" :alt="edu.university" loading="lazy" decoding="async"
                                 class="w-full h-full object-contain filter group-hover:scale-110 transition-transform duration-300">
                         </div>
@@ -32,14 +32,14 @@
                             <!-- Header Info: Degree, Badges, & Period -->
                             <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-2 gap-3">
                                 <h3
-                                    class="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors duration-300">
+                                    class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors duration-300">
                                     {{ edu.degree }}
                                 </h3>
 
                                 <div class="flex flex-wrap items-center gap-2">
                                     <!-- Period Badge -->
                                     <span
-                                        class="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs sm:text-sm font-semibold tracking-wide border border-purple-500/20 whitespace-nowrap">
+                                        class="inline-flex items-center px-3 py-1 rounded-full bg-purple-100/80 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 text-xs sm:text-sm font-semibold tracking-wide border border-purple-200 dark:border-purple-500/20 whitespace-nowrap">
                                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -52,7 +52,7 @@
                             </div>
 
                             <!-- University & Faculty -->
-                            <h4 class="text-purple-400 font-medium text-sm sm:text-base mb-4 flex items-center gap-2">
+                            <h4 class="text-purple-600 dark:text-purple-400 font-medium text-sm sm:text-base mb-4 flex items-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
@@ -62,7 +62,7 @@
                             </h4>
 
                             <!-- Description -->
-                            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
                                 {{ edu.desc }}
                             </p>
 
